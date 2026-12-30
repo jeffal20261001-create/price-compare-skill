@@ -1,0 +1,29 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+cd "$(dirname "$0")"
+ego="$HOME/.local/bin/ego-browser"
+if [[ ${1:-} == --version ]]; then echo 'price-compare-ego 2.1.0'; exit; fi
+[[ -x "$ego" ]] || { echo '请完成 Ego-Lite 初始化'; exit 3; }
+if [[ ${1:-} == doctor ]]; then "$ego" --version 2>&1; echo 'price-compare-ego 2.1.0'; exit; fi
+case ${1:-} in search|resume) mode=$1; shift ;; *) exit 2;; esac
+[[ $# -gt 0 && $# -le 80 ]] || exit 2
+keyword="$*"
+[[ -n "$keyword" && ${#keyword} -le 80 ]] || exit 2
+case "$keyword" in *[';|&$()<>"/\']*|*\`*|*$'\n'*) exit 2;; esac
+"$ego" skill >/dev/null
+# Only base64 data crosses the script boundary. Never evaluate product names as commands.
+q=$(printf '%s' "$*" | base64 | tr -d '\r\n')
+program(){
+  sed '/^module.exports=/d' round.cjs reader.cjs
+  cat <<JS
+const query=Buffer.from('$q','base64').toString('utf8').normalize('NFKC').trim().replace(/ +/g,' ')
+if(!/^[\p{L}\p{N}][\p{L}\p{N} .+_-]{0,79}$/u.test(query))throw Error("INVALID_QUERY")
+const crypto=await import('node:crypto')
+const name='豆包比价-'+crypto.createHash('sha256').update(query).digest('hex').slice(0,10)
+await round({query,name,mode:'$1'},readPrices)
+JS
+}
+out=$(program "$mode" | "$ego" nodejs) || exit 5
+printf '%s\n' "$out"
+if [[ "$out" == *'"handoff":false}'* ]]; then program finish | "$ego" nodejs; fi
