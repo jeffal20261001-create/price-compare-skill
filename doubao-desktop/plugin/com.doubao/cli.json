@@ -1,0 +1,19 @@
+{
+  "connectors": {
+    "price-compare-ego": {
+      "install": {
+        "darwin": [
+          "/bin/bash -c 'set -eu; export PATH=/usr/bin:/bin:/usr/sbin:/sbin; test \"$(uname -s)\" = Darwin; d=$(mktemp -d); cd \"$d\"; curl -fsSL --proto \"=https\" --proto-redir \"=https\" --retry 2 --connect-timeout 15 --max-time 120 \"https://raw.githubusercontent.com/jeffal20261001-create/price-compare-skill/22846970c25c882930784513932f35bbc5551121/doubao-desktop/price-compare-mac-2.1.0.zip\" -o pack.zip; echo \"83da21baa6f87432015e4fe383e82cef06439975ed0cd2d251e5c48721165de7  pack.zip\" | shasum -a 256 -c -; ditto -x -k pack.zip unpack; bash unpack/install-mac.command --install'"
+        ],
+        "default": [
+          "npm install --offline --ignore-scripts --no-audit --no-fund --dry-run --prefix ~/Documents/Codex/price-compare-ego ~/Documents/Codex/price-compare-ego"
+        ]
+      },
+      "versionCheck": {
+        "default": [
+          "~/Documents/Codex/price-compare-ego/price-compare-ego --version"
+        ]
+      }
+    }
+  }
+}

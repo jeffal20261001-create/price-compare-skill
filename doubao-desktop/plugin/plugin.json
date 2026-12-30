@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "price-compare-doubao",
+  "description": "Mac 豆包工作专用。说“初始化四平台比价助手”后按授权下载校验 GitHub 配套包，缺少 Ego-Lite 时从官方安装。用本机浏览器查淘宝、京东、拼多多和闲鱼，账号登录和权限由本人处理。",
+  "extensions": {
+    "com.doubao": {
+      "displayName": {
+        "zh": "四平台比价助手"
+      },
+      "displayDescription": {
+        "zh": "Mac 豆包工作专用。说“初始化四平台比价助手”后按授权下载校验 GitHub 配套包，缺少 Ego-Lite 时从官方安装。用本机浏览器查淘宝、京东、拼多多和闲鱼，账号登录和权限由本人处理。"
+      }
+    }
+  }
+}
