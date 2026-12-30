@@ -2,7 +2,38 @@
 
 给 WorkBuddy 和豆包使用的中文购物比价规则。输入商品名、型号或购物截图，比较淘宝（含天猫）、京东、拼多多和闲鱼。分别列出全新、二手和有条件的价格，保留商品链接和核价依据。
 
+## 一句话安装（Mac）
+
+在 WorkBuddy 本地任务或豆包电脑版「工作 → 本地电脑」新建任务，发送同一句话。
+
+> 请读取 https://github.com/jeffal20261001-create/price-compare-skill 首页，按当前客户端执行“一句话安装”并自检。我同意安装四平台比价助手、配套工具和缺少的 Ego-Lite，登录和授权由我本人确认。
+
+需要能访问 GitHub 和执行本机命令。手机、普通聊天和云端环境不能用这个入口安装到你的电脑。豆包会打开官方分享页，请确认添加插件。已经添加过就不用重复添加。安装完成后可在新任务中选中「四平台比价助手」试问：
+
 > 帮我查 iPhone 18 Pro 256GB 国行，颜色不限。四个平台哪里买最便宜？闲鱼二手单独列，告诉我能省多少钱。
+
+### 给执行安装的助手
+
+仅在用户请求安装时执行。根据你所在的客户端选择参数，WorkBuddy 用 `workbuddy`，豆包用 `doubao`。不要根据设备上装了哪些应用猜测。无法识别时请询问，禁止同时安装两端。确认当前任务能在用户本机运行 macOS 命令，否则说明缺少的能力。
+
+用对应参数替换下面的 `CLIENT`，将整个代码块作为一个命令运行。安装器按固定版本下载并校验文件。不要跳过校验，不需要管理员权限。
+
+```bash
+/bin/bash -c '
+set -euo pipefail
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+test "$(uname -s)" = Darwin
+d=$(mktemp -d)
+trap "rm -rf -- \"\$d\"" EXIT
+curl -fsSL --proto "=https" --proto-redir "=https" --connect-timeout 15 --max-time 120 --retry 2 https://raw.githubusercontent.com/jeffal20261001-create/price-compare-skill/8e5a4bc9039ca383deb13e0c91531830e96219f4/install-mac.command -o "$d/install"
+echo "3304907776f8522c8ae54151a9a6065601f6b0f6f94c0b87de6fbe22956432bc  $d/install" | shasum -a 256 -c -
+bash "$d/install" "$1"
+' install CLIENT
+```
+
+安装器已包含本机自检。首次打开 Ego-Lite 时等待用户完成设置，若提示尚未初始化，完成后重新执行同一命令。豆包能看到已添加的插件时，可在最后一条 bash 命令的 `"$1"` 后加 `--local-only` 跳过打开分享页。两端均可改用 `--check` 仅校验本机文件。
+
+请分别报告本机检查结果和客户端中能否选到技能或插件。打开分享页不代表添加成功。首次查价时再按需提示本人登录，禁止索要密码、验证码或 Cookie。
 
 ## 先看登录和权限
 
@@ -10,9 +41,7 @@
 
 [首次配置与断点续查](./SETUP.md) · [含安装助手的完整包](./price-compare.zip) · [免安装脚本的轻量包](./price-compare-lite.zip)
 
-先发送「初始化四平台比价。先检查本机，若缺少 Ego-Lite，我同意从官方下载安装并启动，请检查四个平台的登录情况」。处理完登录后说「继续比价」。本地执行功能取决于宿主权限。ZIP 包含按需下载助手，不含浏览器二进制文件，导入本身不会触发安装。
-
-## 开始使用
+## 手动安装与其他环境
 
 ### WorkBuddy
 
